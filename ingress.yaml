@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: actual-private
+  namespace: actual-budget
+spec:
+  ingressClassName: homelab-private
+  tls:
+    - hosts:
+        - budget.apps.home.arpa
+      secretName: budget-tls
+  rules:
+    - host: budget.apps.home.arpa
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: actual-budget
+                port:
+                  number: 5006
